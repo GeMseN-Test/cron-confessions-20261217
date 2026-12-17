@@ -14,8 +14,10 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: UTF-8, 1-140 characters, exactly one line.
     assert 1 <= len(LINE) <= 140, len(LINE)
     assert "\n" not in LINE and "\r" not in LINE
+    assert LINE.strip() == LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE)
